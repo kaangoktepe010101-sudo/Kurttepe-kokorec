@@ -1723,7 +1723,7 @@ function meImg(id,inp){
   rd.onload=()=>{const im=new Image();im.onload=()=>{const M=240,s=Math.min(1,M/Math.max(im.width,im.height)),cv=document.createElement('canvas');cv.width=Math.round(im.width*s);cv.height=Math.round(im.height*s);cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);meSet(id,'im',cv.toDataURL('image/jpeg',.62));};im.onerror=()=>toast('Görsel okunamadı');im.src=rd.result;};rd.readAsDataURL(f);
 }
 async function meSave(){
-  meInit();const doc={v:1,it:ME.doc.it,add:ME.doc.add,names:ME.doc.names||(lsGet('kt_menu_doc',null)||{}).names},txt='U|'+JSON.stringify(doc);
+  meInit();const doc={v:1,it:ME.doc.it,add:ME.doc.add,names:(lsGet('kt_menu_doc',null)||{}).names},txt='U|'+JSON.stringify(doc);
   if(txt.length>900000){toast('Menü çok büyük, görselleri azaltın');return;}
   ME.msg='Kaydediliyor…';renderStaff(true);
   const ok=await postRow(txt,ST.me,0);
@@ -1737,6 +1737,6 @@ async function pubNames(){
     const ok=await postRow('U|'+JSON.stringify(doc),ST.me||'Yönetici',0);if(ok){await fetchMenu(true);toast('İsimler tüm cihazlara gönderildi');}else toast('⚠️ İsimler yalnız bu cihazda kaldı');}catch(e){}
 }
 
-(function(){var s0=saveNames;saveNames=function(){s0();if(ST.me==='Yönetici')pubNames();};})();
+(function(){var s0=saveNames;saveNames=function(){s0();if(isFull(ST.me))pubNames();};})();
 
 </script></body></html>
