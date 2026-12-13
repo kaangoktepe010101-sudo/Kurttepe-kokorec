@@ -399,6 +399,23 @@ body.staffOn #walkFab{display:block}body.kdsOn #walkFab{display:none}
 .audRow{display:flex;gap:8px;padding:8px 14px 0}.audRow select{flex:0 0 auto;max-width:120px}.pttBtn{flex:1;background:var(--red);color:#fff;border:1px solid rgba(236,213,146,.4);border-radius:12px;padding:12px;font-weight:800;touch-action:none;user-select:none;-webkit-user-select:none}
 body.recOn .pttBtn,body.recOn .wkPtt{filter:brightness(1.3)}#pushBtn{margin:6px 14px 0}
 
+.mz{font-size:9px;opacity:.65;margin-left:4px;font-weight:600;letter-spacing:.3px}
+.sl.red,.sl.red .lt,.sl.red i{color:#ff4d4d!important}.sl.red .n{color:#ff4d4d}
+#kdsSum.k3on{padding:10px 10px 0;max-width:none}.k3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start}
+.k3c{min-width:0}.k3h{display:flex;gap:8px;align-items:baseline;color:var(--gold-hi);font-weight:800;font-size:17px;margin-bottom:6px;border-bottom:2px solid var(--gold-hi);padding-bottom:4px}.k3h span{font-size:11px;font-weight:600;opacity:.8}.k3h em{margin-left:auto;font-style:normal;font-size:13px}
+.k3c .sum{max-width:none;margin:0 0 10px}.k3c .sl{font-size:16px}.k3r{display:block}.k3e{color:var(--mut2);padding:20px 0;text-align:center}
+
+#walkFab{position:fixed;right:14px;bottom:calc(146px + env(safe-area-inset-bottom));z-index:70;width:56px;height:56px;border-radius:50%;border:1px solid rgba(236,213,146,.5);background:linear-gradient(180deg,#2a2218,#15110c);color:#fff;font-size:26px;box-shadow:0 6px 18px rgba(0,0,0,.5);display:none}
+body.staffOn #walkFab{display:block}body.kdsOn #walkFab{display:none}
+#walkie{position:fixed;inset:0;z-index:300;background:rgba(8,6,5,.96);display:none;align-items:center;justify-content:center}#walkie.on{display:flex}
+.wkIn{width:min(440px,100%);padding:18px;max-height:100%;overflow:auto}.wkHd{display:flex;justify-content:space-between;align-items:center;font-size:20px;margin-bottom:10px}
+.wkCh{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:10px 0}
+.wkPtt{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:210px;height:210px;margin:14px auto;border-radius:50%;border:3px solid var(--gold-hi,#ecd592);background:radial-gradient(circle at 35% 30%,#8c1f2b,#4a0f17);color:#fff;font-size:22px;font-weight:900;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.wkPtt small{font-size:13px;font-weight:600;opacity:.8}.wkPtt.rec{background:radial-gradient(circle at 35% 30%,#e0242f,#8c1f2b);box-shadow:0 0 0 10px rgba(224,36,47,.25)}
+.wkSt{text-align:center;min-height:22px;color:var(--gold-hi,#ecd592);font-size:15px}.wkAuto{display:block;text-align:center;margin:8px 0;font-size:14px;color:var(--mut)}
+.audRow{display:flex;gap:8px;padding:8px 14px 0}.audRow select{flex:0 0 auto;max-width:120px}.pttBtn{flex:1;background:var(--red);color:#fff;border:1px solid rgba(236,213,146,.4);border-radius:12px;padding:12px;font-weight:800;touch-action:none;user-select:none;-webkit-user-select:none}
+body.recOn .pttBtn,body.recOn .wkPtt{filter:brightness(1.3)}#pushBtn{margin:6px 14px 0}
+
 #sh2{z-index:210}#sh3{z-index:220}
 .sum .empty1{color:#6b5f4c}
 .conn{display:none}body.staffOn .conn{display:inline-block}.sl i{white-space:nowrap}
@@ -594,7 +611,7 @@ async function loadKurye(){
 }
 async function loadKasa(){
   let d=[]; try{ const r=await fetch(SUPA_URL+'/rest/v1/siparisler?select=*&ozet=not.like.U%7C*&ozet=not.like.A%7C*&order=created_at.desc&limit=30',{headers:H}); if(r.ok) d=await r.json(); }catch(e){}
-  document.getElementById('kasaList').innerHTML=d.map(x=>`<div style="padding:9px 0;border-bottom:1px solid var(--line)">${x.masa_no<=25?'Masa '+x.masa_no:'Paket '+(x.masa_no-25)} • ${x.garson} • ${x.durum}<br>${x.ozet} — <b>${x.toplam}₺</b></div>`).join('')||'Sipariş yok';
+  document.getElementById('kasaList').innerHTML=d.map(x=>`<div style="padding:9px 0;border-bottom:1px solid var(--line)">${tname(+x.masa_no)} • ${x.garson} • ${x.durum}<br>${x.ozet} — <b>${x.toplam}₺</b></div>`).join('')||'Sipariş yok';
 }
 // --- MENÜ ---
 const params=new URLSearchParams(location.search);
@@ -763,6 +780,7 @@ function buildFlat(doc){
 }
 function applyMenu(doc){
   try{if(doc&&doc.cnt&&typeof applyRoles==='function')applyRoles(doc.cnt);}catch(e){}
+  try{if(typeof applyStyle==='function')applyStyle(doc&&doc.sty);}catch(e){}
   try{if(doc&&doc.names&&typeof doc.names==='object'){const n={...DEFAULT_NAMES};Object.keys(DEFAULT_NAMES).forEach(k=>{if(doc.names[k]&&sn(doc.names[k]))n[k]=sn(doc.names[k]);});localStorage.setItem('kurttepe_names',JSON.stringify(n));if(typeof refreshNames==='function')refreshNames();}}catch(e){}
   const flat=buildFlat(doc);MENU_FLAT=flat;MENU.length=0;
   flat.forEach(f=>{if(f.hide)return;let g=MENU.find(x=>x.cat===f.cat&&x.group===f.group);if(!g){g={cat:f.cat,group:f.group,sub:f.sub||'',items:[]};MENU.push(g);}g.items.push(f.it);});
@@ -787,8 +805,8 @@ const lsig=i=>i.n+'~'+i.opt.slice().sort().join(',');
 const EXCL=[['Acılı','Acısız'],['Ekmekli','Ekmeksiz'],['Yumuşak','Orta Pişim','Kızarmış','Kıtır']];
 const FULL=['Yönetici','Usta 1','Usta 2','Garson 1'];
 const isFull=r=>FULL.includes(r);
-const tname=m=>{const b=m%100,k=Math.floor(m/100)+1;return (b<=25?'Masa '+b:'Paket '+(b-25))+(k>1?' • Hesap '+k:'');};
-const isPak=m=>m>=26&&m<=30;
+const tname=m=>{const b=m%100,k=Math.floor(m/100)+1;return (b<=25?'Masa '+b:b<=30?'Paket '+(b-25):'Gel Al '+(b-30))+(k>1?' • Hesap '+k:'');};
+const isPak=m=>m>=26&&m<=30;const isGel=m=>m>=31&&m<=35;
 const accM=(b,k)=>b+(k-1)*100;
 const accOf=m=>Math.floor(m/100)+1;
 const money=n=>Number(n||0).toLocaleString('tr-TR')+'₺';
@@ -889,7 +907,7 @@ function digest(rows){
   o.msgs.sort((a,b)=>a.ts-b.ts);for(const k in o.deliv)o.deliv[k].sort((a,b)=>a.ts-b.ts);return o;
 }
 const DST={'Hazırlanıyor':['🍳','Hazırlanıyor','w'],'Hazır':['✅','Hazır — kurye bekleniyor','ok'],'Yolda':['🛵','Yolda','w'],'Kapıda':['📍','Kapıda — geliyor','ok'],'Teslim':['🏠','Teslim edildi','ok']};
-const KS={'Dükkan':'🏠 Dükkanda','Yolda':'🛵 Yolda','Diğer':'➡️ Diğer adrese geçti','Geri':'↩️ Geri dönüyor'};
+const KS={'Dükkan':'🏠 Dükkanda','Yolda':'🛵 Yolda','Diğer':'➡️ Diğer adrese geçti','Geri':'↩️ Dönüş yolunda'};
 function dstateOf(d,m,openOrders,closeTs){
   const ev=(d.deliv[m]||[]).filter(e=>e.ts>closeTs),last=ev[ev.length-1];
   if(last)return{k:last.ev,by:last.by,ts:last.ts};
@@ -1192,18 +1210,18 @@ function renderStaff(force){
   if(ST.tab==='ayar')afterAyar();
 }
 function tileHtml(m){
-  const t=tableInfo(m),full=t.orders.length>0,lab=m<=25?m:'P'+(m-25);
+  const t=tableInfo(m),full=t.orders.length>0,lab=m<=25?m:(m<=30?'P'+(m-25):'G'+(m-30));
   let ic='',cls='empty';
   if(full){if(m>25){ic=DST[dstate(m,t).k][0];cls='full '+(['Hazırlanıyor','Yolda'].includes(dstate(m,t).k)?'wt':'rdy');}else{ic=t.wait?'🍳':t.unserved?'✅':'🍽️';cls='full '+(t.wait?'wt':t.unserved?'rdy':'sv');}}
   return `<button class="tile ${cls}" onclick="masaSheet(${m})"><span class="tn">${lab}</span><span class="ta">${full?Math.round(t.total).toLocaleString('tr-TR')+'₺':'Boş'}</span><span class="ts">${ic}</span></button>`;
 }
 function masalarView(){
-  let dolu=0,tot=0;for(let m=1;m<=30;m++){const t=tableInfo(m);if(t.orders.length){dolu++;tot+=t.total;}}
+  let dolu=0,tot=0;for(let m=1;m<=35;m++){const t=tableInfo(m);if(t.orders.length){dolu++;tot+=t.total;}}
   let g1='',g2='';for(let m=1;m<=25;m++)g1+=tileHtml(m);for(let m=26;m<=30;m++)g2+=tileHtml(m);
   const ps=payStats(),showPay=canClose(ST.me);
   let list='';
   if(isFull(ST.me)||ST.me==='Kasa'){
-    const rows=[];for(let m=1;m<=30;m++){const t=tableInfo(m);if(t.orders.length)rows.push(`<div class="ord" onclick="masaSheet(${m})"><div class="oh"><span>${tname(m)}</span><b style="color:var(--gold-hi)">${money(t.total)}</b></div><div class="ol"><small>${esc(t.orders.map(o=>parseOzet(o.ozet).map(i=>i.q+' '+i.n).join(', ')).join(', ').slice(0,110))}</small></div></div>`);}
+    const rows=[];for(let m=1;m<=35;m++){const t=tableInfo(m);if(t.orders.length)rows.push(`<div class="ord" onclick="masaSheet(${m})"><div class="oh"><span>${tname(m)}</span><b style="color:var(--gold-hi)">${money(t.total)}</b></div><div class="ol"><small>${esc(t.orders.map(o=>parseOzet(o.ozet).map(i=>i.q+' '+i.n).join(', ')).join(', ').slice(0,110))}</small></div></div>`);}
     list=`<div class="sec">Tüm masa özeti <i>${rows.length}</i></div>${rows.join('')||'<div class="empty1">Açık masa yok</div>'}`;
   }
   return `<div class="stats"><div class="stat"><b>${dolu}</b><span>Dolu</span></div><div class="stat"><b>${money(tot)}</b><span>Açık hesap</span></div>${showPay?`<div class="stat"><b>${money(ps['Nakit']+ps['Kredi Kartı']+ps['IBAN'])}</b><span>Bugün tahsilat</span></div>`:''}</div>${showPay?`<div style="padding:4px 16px;color:var(--mut);font-size:14px">💵 ${money(ps['Nakit'])} • 💳 ${money(ps['Kredi Kartı'])} • 🏦 ${money(ps['IBAN'])}</div>`:''}<div class="sec">Masalar</div><div class="grid g5">${g1}</div><div class="sec">Paketler</div><div class="grid g5">${g2}</div>${list}`;
@@ -1227,7 +1245,7 @@ function mutfakView(){
   return `<div class="chipRow">${chips}</div><div class="sumHead"><b>${ST.kit?'Mutfak '+ST.kit:'Tüm mutfaklar'} • ${fmt(sumCount(ord))} porsiyon</b><button class="tabBtn" onclick="printSum()">🖨️ Yazdır</button></div><div class="sum">${sumInner(ord)}</div><div class="sec">Fişler <i>${ord.length}</i></div><div class="sFis">${ord.map(x=>fisCard(x,false)).join('')||'<div class="empty1">Bekleyen fiş yok</div>'}</div><div class="sec">📺 Tam ekran mutfak ekranları</div><div class="cgrid" style="padding:8px 14px 14px"><a class="chip" href="?mutfak=1">Mutfak 1</a><a class="chip" href="?mutfak=2">Mutfak 2</a><a class="chip" href="?mutfak=3">Mutfak 3</a><a class="chip on" href="?mutfak=tum">Tüm mutfaklar</a></div>`;
 }
 /* --- KURYE TAKİP --- */
-async function setKurye(status,text){await postRow(`Y|${ST.me}|${status}|${clean(text)}`,ST.me,0);if(status==='Diğer'||status==='Geri')await sendPoke('*Tam','Kurye',nm(ST.me)+': '+text,ST.me);toast(text);await tick();renderStaff(true);}
+async function setKurye(status,text){await postRow(`Y|${ST.me}|${status}|${clean(text)}`,ST.me,0);if(status==='Diğer')await sendPoke('*Tam','Kurye',nm(ST.me)+': '+text,ST.me);if(status==='Geri')await sendPoke('Yönetici','Kurye','🛵 '+nm(ST.me)+': dönüş yolunda',ST.me);toast(text);await tick();renderStaff(true);}
 async function vEv(m,ev){
   await postRow(`V|${ev}|${ST.me}`,ST.me,m);
   if(ev==='Yolda')await postRow(`Y|${ST.me}|Yolda|${tname(m)}`,ST.me,0);
@@ -1255,7 +1273,7 @@ function pkCard(p){
 function paketView(){
   const me=ST.me,ks=Object.keys(DEFAULT_NAMES).filter(isK);
   const stat=ks.map(k=>{const s=ST.kstat[k];return `<div class="kc"><b>${esc(nm(k))}</b><span>${s?(KS[s.status]||s.status):'—'}</span><small>${s?hm(s.ts)+(s.text?' • '+esc(s.text):''):''}</small></div>`;}).join('');
-  const ctl=isK(me)?`<div class="box"><h3>Durumum</h3><div class="cgrid">${[['Dükkan','Dükkandayım','🏠'],['Yolda','Yoldayım','🛵'],['Diğer','Diğer adrese geçiyorum','➡️'],['Geri','Geri dönüyorum','↩️']].map(x=>`<button class="chip ${(ST.kstat[me]||{}).status===x[0]?'on':''}" onclick="setKurye('${x[0]}','${x[1]}')">${x[2]} ${x[1]}</button>`).join('')}</div></div>`:'';
+  const ctl=isK(me)?`<div class="box"><h3>Durumum</h3><div class="cgrid">${[['Dükkan','Dükkandayım','🏠'],['Yolda','Yoldayım','🛵'],['Diğer','Diğer adrese geçiyorum','➡️'],['Geri','Dönüş yolundayım','↩️']].map(x=>`<button class="chip ${(ST.kstat[me]||{}).status===x[0]?'on':''}" onclick="setKurye('${x[0]}','${x[1]}')">${x[2]} ${x[1]}</button>`).join('')}</div></div>`:'';
   const ord={'Kapıda':0,'Yolda':1,'Hazır':2,'Hazırlanıyor':3,'Teslim':4};
   const pk=[];for(let m=26;m<=30;m++){const t=tableInfo(m);if(t.orders.length)pk.push({m,t,s:dstate(m,t)});}
   pk.sort((a,b)=>ord[a.s.k]-ord[b.s.k]);
@@ -1408,8 +1426,8 @@ function buildSum(orders){
   orders.forEach(o=>parseOzet(o.ozet).forEach(it=>{
     if(isDrinkLine(it))return;const sig=lsig(it),key0=String(o.id)+'|'+sig;if(ST.done.has(key0))return;
     const li=lineInfo(it),w=(ITEM_BY_NAME[it.n]||{}).w||1,g=G[li.g]||(G[li.g]={q:0,L:{}});g.q+=it.q*w;
-    const kp=isPak(+o.masa_no%100),hp=it.opt.includes('Paket'),tag=kp?2:hp?1:0;
-    let lab=li.label.replace(/(^|\s)paket(?=\s|$)/g,' ').replace(/\s+/g,' ').trim();if(kp)lab=('kurye paket '+lab).trim();else if(hp)lab=('paket '+lab).trim();
+    const kp=isPak(+o.masa_no%100),gp=isGel(+o.masa_no%100),hp=it.opt.includes('Paket'),tag=kp?2:gp?3:hp?1:0;
+    let lab=li.label.replace(/(^|\s)paket(?=\s|$)/g,' ').replace(/\s+/g,' ').trim();if(kp)lab=('kurye paket '+lab).trim();else if(gp)lab=('gel al '+lab).trim();else if(hp)lab=('paket '+lab).trim();
     const key=lab+'||'+o.garson,l=g.L[key]||(g.L[key]={w:w,q:0,label:lab,garson:o.garson,s:[li.s[0],tag,li.s[1]],refs:[],ms:new Set(),ts:Infinity});
     l.q+=it.q;l.ms.add(+o.masa_no);l.refs.push(key0);l.ts=Math.min(l.ts,tsOf(o)||Date.now());
   }));
@@ -1502,13 +1520,13 @@ function handleNewOrders(){
   ST.seenOrd=ids;ST.seenDr=dids;
 }
 /* çoklu hesap */
-function vtables(){const r=[];for(let b=1;b<=30;b++){const mx=isPak(b)?1:4;for(let k=1;k<=mx;k++){const m=accM(b,k);if(tableInfo(m).orders.length)r.push(m);}}return r;}
+function vtables(){const r=[];for(let b=1;b<=35;b++){const mx=(isPak(b)||isGel(b))?1:4;for(let k=1;k<=mx;k++){const m=accM(b,k);if(tableInfo(m).orders.length)r.push(m);}}return r;}
 function activeK(b){return ST.act[b]?ST.act[b].k:1;}
 function tableAll(b){const accs=[];let orders=[],total=0,wait=false,unserved=false,allServed=true;for(let k=1;k<=4;k++){const t=tableInfo(accM(b,k));if(t.orders.length){accs.push(k);orders=orders.concat(t.orders);total+=t.total;wait=wait||t.wait;unserved=unserved||t.unserved;if(!t.allServed)allServed=false;}}return{orders,total,wait,unserved,allServed:accs.length>0&&allServed,accs};}
 function pickAcc(b){if(isPak(b)||b>30)return b;const k=activeK(b);if(tableInfo(accM(b,k)).orders.length)return accM(b,k);for(let j=1;j<=4;j++)if(tableInfo(accM(b,j)).orders.length)return accM(b,j);return accM(b,k);}
 function openMasa(b){masaSheet(pickAcc(b));}
 function tileHtml(m){
-  const pk=isPak(m),t=pk?tableInfo(m):tableAll(m),full=t.orders.length>0,lab=m<=25?m:'P'+(m-25);
+  const pk=isPak(m),t=pk?tableInfo(m):tableAll(m),full=t.orders.length>0,lab=m<=25?m:(m<=30?'P'+(m-25):'G'+(m-30));
   let ic='',cls='empty';
   if(full){if(pk){const k=dstate(m,t).k;ic=DST[k][0];cls='full '+(['Hazırlanıyor','Yolda'].includes(k)?'wt':'rdy');}else{ic=t.wait?'🍳':t.unserved?'✅':'🍽️';cls='full '+(t.wait?'wt':t.unserved?'rdy':'sv');}}
   const ac=t.accs&&t.accs.length>1?`<span class="acb">${t.accs.length} hesap</span>`:'';
@@ -1533,14 +1551,14 @@ async function resetAcc(m){
 /* masalar */
 function masalarView(){
   const me=ST.me;const vt=vtables();const dolu=new Set(vt.map(m=>m%100)).size;let tot=0;vt.forEach(m=>{tot+=tableInfo(m).total;});
-  let g1='',g2='';for(let m=1;m<=25;m++)g1+=tileHtml(m);for(let m=26;m<=30;m++)g2+=tileHtml(m);
+  let g1='',g2='';for(let m=1;m<=25;m++)g1+=tileHtml(m);for(let m=26;m<=30;m++)g2+=tileHtml(m);let g3='';for(let m=31;m<=35;m++)g3+=tileHtml(m);
   const ps=payStats(),showPay=canClose(me);
   const mine=isG(me)?[...new Set(ST.orders.filter(o=>o.garson===me&&isOpen(o)&&(+o.masa_no%100)<=25).map(o=>+o.masa_no%100))].sort((a,b)=>a-b):[];
   const rows=[];vt.forEach(m=>{const t=tableInfo(m);rows.push(`<div class="ord" onclick="masaSheet(${m})"><div class="oh"><span>${tname(m)}</span><b style="color:var(--gold-hi)">${money(t.total)}</b></div><div class="ol"><small>${esc(t.orders.map(o=>parseOzet(o.ozet).map(i=>i.q+' '+i.n).join(', ')).join(', ').slice(0,110))}</small></div></div>`);});
   const dr=drinkRows();
   return `<div class="stats"><div class="stat"><b>${dolu}</b><span>Dolu</span></div><div class="stat"><b>${money(tot)}</b><span>Açık hesap</span></div>${showPay?`<div class="stat"><b>${money(ps['Nakit']+ps['Kredi Kartı']+ps['IBAN'])}</b><span>Bugün tahsilat</span></div>`:''}</div>${showPay?`<div style="padding:4px 16px;color:var(--mut);font-size:14px">💵 ${money(ps['Nakit'])} • 💳 ${money(ps['Kredi Kartı'])} • 🏦 ${money(ps['IBAN'])}</div>`:''}
   ${mine.length?`<div class="sec">⭐ Masalarım <i>${mine.length}</i></div><div class="grid g5 mineG">${mine.map(tileHtml).join('')}</div>`:''}
-  <div class="sec">Masalar</div><div class="grid g5">${g1}</div><div class="sec">Paketler</div><div class="grid g5">${g2}</div>
+  <div class="sec">Masalar</div><div class="grid g5">${g1}</div><div class="sec">Paketler</div><div class="grid g5">${g2}</div><div class="sec">🛍️ Gel Al</div><div class="grid g5">${g3}</div>
   <div class="sec">🥤 Masalardaki içecekler <i>${dr.length}</i></div><div class="cols2">${drinkList(dr,true)}</div>
   <div class="sec">Tüm masa özeti <i>${rows.length}</i></div><div class="cols2">${rows.join('')||'<div class="empty1">Açık masa yok</div>'}</div>`;
 }
@@ -1572,7 +1590,7 @@ async function selfOrder(){const m=freePaket();if(!m){toast('Boş paket yok');re
 function paketView(){
   const me=ST.me,ks=Object.keys(DEFAULT_NAMES).filter(isK);
   const stat=ks.map(k=>{const s=ST.kstat[k];return `<div class="kc"><b>${esc(nm(k))}</b><span>${s?(KS[s.status]||s.status):'—'}</span><small>${s?hm(s.ts)+(s.text?' • '+esc(s.text):''):''}</small></div>`;}).join('');
-  const ctl=isK(me)?`<div class="box"><h3>Durumum</h3><div class="cgrid">${[['Dükkan','Dükkandayım','🏠'],['Yolda','Yoldayım','🛵'],['Diğer','Diğer adrese geçiyorum','➡️'],['Geri','Geri dönüyorum','↩️']].map(x=>`<button class="chip ${(ST.kstat[me]||{}).status===x[0]?'on':''}" onclick="setKurye('${x[0]}','${x[1]}')">${x[2]} ${x[1]}</button>`).join('')}</div></div>`:'';
+  const ctl=isK(me)?`<div class="box"><h3>Durumum</h3><div class="cgrid">${[['Dükkan','Dükkandayım','🏠'],['Yolda','Yoldayım','🛵'],['Diğer','Diğer adrese geçiyorum','➡️'],['Geri','Dönüş yolundayım','↩️']].map(x=>`<button class="chip ${(ST.kstat[me]||{}).status===x[0]?'on':''}" onclick="setKurye('${x[0]}','${x[1]}')">${x[2]} ${x[1]}</button>`).join('')}</div></div>`:'';
   const slots=[26,27,28,29,30].map(m=>`<button class="chip ${tableInfo(m).orders.length?'on':''}" onclick="masaSheet(${m})">P${m-25} ${tableInfo(m).orders.length?'• dolu':'• boş'}</button>`).join('');
   const entry=`<div class="box"><h3>＋ Paket siparişi gir</h3><div class="cgrid">${slots}</div>${isK(me)?`<button class="bt g" style="margin-top:10px;padding:11px" onclick="selfOrder()">🍽️ Kendime sipariş</button>`:''}</div>`;
   const ord={'Kapıda':0,'Yolda':1,'Hazır':2,'Hazırlanıyor':3,'Teslim':4};
@@ -1780,7 +1798,7 @@ function meImg(id,inp){
   rd.onload=()=>{const im=new Image();im.onload=()=>{const M=240,s=Math.min(1,M/Math.max(im.width,im.height)),cv=document.createElement('canvas');cv.width=Math.round(im.width*s);cv.height=Math.round(im.height*s);cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);meSet(id,'im',cv.toDataURL('image/jpeg',.62));};im.onerror=()=>toast('Görsel okunamadı');im.src=rd.result;};rd.readAsDataURL(f);
 }
 async function meSave(){
-  meInit();const doc={v:1,it:ME.doc.it,add:ME.doc.add,names:(lsGet('kt_menu_doc',null)||{}).names,cnt:(lsGet('kt_menu_doc',null)||{}).cnt},txt='U|'+JSON.stringify(doc);
+  meInit();const doc=Object.assign({},lsGet('kt_menu_doc',null)||{},{v:1,it:ME.doc.it,add:ME.doc.add}),txt='U|'+JSON.stringify(doc);
   if(txt.length>900000){toast('Menü çok büyük, görselleri azaltın');return;}
   ME.msg='Kaydediliyor…';renderStaff(true);
   const ok=await postRow(txt,ST.me,0);
@@ -1790,7 +1808,7 @@ async function meSave(){
 
 /* v19: isimler tüm cihazlara yayılır */
 async function pubNames(){
-  try{await fetchMenu(true);const cur=lsGet('kt_menu_doc',null)||{v:1,it:{},add:[]};const doc={v:1,it:cur.it||{},add:cur.add||[],names:getNames(),cnt:cur.cnt};
+  try{await fetchMenu(true);const cur=lsGet('kt_menu_doc',null)||{v:1,it:{},add:[]};const doc=Object.assign({},cur,{v:1,it:cur.it||{},add:cur.add||[],names:getNames()});
     const ok=await postRow('U|'+JSON.stringify(doc),ST.me||'Yönetici',0);if(ok){await fetchMenu(true);toast('İsimler tüm cihazlara gönderildi');}else toast('⚠️ İsimler yalnız bu cihazda kaldı');}catch(e){}
 }
 
@@ -1821,7 +1839,7 @@ function applyRoles(cnt){
 }
 (function(){var r0=refreshNames;refreshNames=function(){r0();try{var n=getNames();var s=document.getElementById('garsonSel');if(s){var cur=s.value;s.innerHTML=Object.keys(DEFAULT_NAMES).filter(function(k){return /^Garson/.test(k);}).map(function(k){return '<option value="'+k+'">'+esc(n[k]||k)+'</option>';}).join('');if(cur)s.value=cur;}}catch(e){}};})();
 async function pubDoc(mut){
-  try{await fetchMenu(true);var cur=lsGet('kt_menu_doc',null)||{v:1,it:{},add:[]};var d={v:1,it:cur.it||{},add:cur.add||[],names:cur.names,cnt:cur.cnt};mut(d);
+  try{await fetchMenu(true);var cur=lsGet('kt_menu_doc',null)||{v:1,it:{},add:[]};var d=Object.assign({},cur,{v:1,it:cur.it||{},add:cur.add||[]});mut(d);
     var ok=await postRow('U|'+JSON.stringify(d),ST.me||'Yönetici',0);if(ok){await fetchMenu(true);return true;}}catch(e){}
   return false;}
 async function cntChg(g,d){
@@ -1949,5 +1967,40 @@ async function cancelOrder(oid){
   if(KDS)loadKds();else{renderStaff(true);tick();}
 }
 (function(){var c0=fisCard;fisCard=function(x,n){var h=c0(x,n);return h.replace('<button class="btnR"','<button class="btnP" style="flex:0 0 auto" onclick="cancelOrder(\''+esc(String(x.id))+'\')">✕ İptal</button><button class="btnR"');};})();
+
+/* ===== v19f: görünüm / site düzenleme (Yönetici) ===== */
+var STY={},STY_SITE0=null,BRAND0=null;
+var STY_DEF=[
+ ['Özet',[['sumFs','Satır yazı boyutu','n',21,12,48],['sumCol','Satır yazı rengi','c','#16110c'],['hdFs','Grup başlığı boyutu','n',26,14,56],['hdCol','Grup başlığı rengi','c','#16110c'],['qFs','Adet / rakam boyutu','n',21,12,56],['qCol','Adet / rakam rengi','c','#16110c'],['gFs','Garson adı boyutu','n',16,9,36],['gCol','Garson adı rengi','c','#7a1c24'],['mnFs','Dakika boyutu','n',11,8,28],['mnCol','Dakika rengi','c','#8a7b5e'],['mzFs','Masa no boyutu','n',9,7,22],['mzCol','Masa no rengi','c','#6b5f4c'],['lateCol','30 dk geçince renk','c','#c4161c']]],
+ ['Site',[['gold','Altın rengi','c','--gold'],['goldHi','Parlak altın rengi','c','--gold-hi'],['red','Kırmızı (düğmeler)','c','--red'],['bg','Arka plan','c','--bg'],['tx','Yazı rengi','c','--tx'],['zoom','Genel yazı/ekran boyutu %','n',100,80,130],['title','Site başlığı','t','KURTTEPE KOKOREÇ'],['sub','Alt başlık','t','ADANA • KURTTEPE']]]];
+function styFlat(){var f=[];STY_DEF.forEach(function(g){g[1].forEach(function(d){f.push(d);});});return f;}
+function styClean(v){var o={};if(!v||typeof v!=='object')return o;styFlat().forEach(function(d){var x=v[d[0]];if(x===undefined||x===null||x==='')return;
+  if(d[2]==='c'){if(/^#[0-9a-fA-F]{6}$/.test(String(x)))o[d[0]]=String(x).toLowerCase();}
+  else if(d[2]==='n'){var n=+x;if(isFinite(n))o[d[0]]=Math.max(d[4],Math.min(d[5],n));}
+  else o[d[0]]=String(x).replace(/[<>|"'`$\\]/g,' ').slice(0,28);});return o;}
+function styCss(v){var q=[];function px(k,sel,prop){if(v[k])q.push(sel+'{'+prop+':'+v[k]+'px}');}function col(k,sel,prop){if(v[k])q.push(sel+'{'+prop+':'+v[k]+'}');}
+  px('sumFs','.sl','font-size');col('sumCol','.sl','color');px('hdFs','.sgH','font-size');col('hdCol','.sgH','color');
+  px('qFs','.sl .n','font-size');col('qCol','.sl .n','color');px('gFs','.sl i','font-size');col('gCol','.sl i','color');
+  px('mnFs','.sl .mn','font-size');col('mnCol','.sl .mn','color');px('mzFs','.sl .mz','font-size');col('mzCol','.sl .mz','color');
+  if(v.lateCol)q.push('.sl.red,.sl.red .lt,.sl.red i,.sl.red .n,.sl .mn.red{color:'+v.lateCol+'!important}');
+  var r=[];if(v.gold)r.push('--gold:'+v.gold);if(v.goldHi)r.push('--gold-hi:'+v.goldHi);if(v.red)r.push('--red:'+v.red);if(v.bg)r.push('--bg:'+v.bg);if(v.tx)r.push('--tx:'+v.tx);
+  if(r.length)q.push(':root{'+r.join(';')+'}');if(v.zoom&&v.zoom!==100)q.push('body{zoom:'+(v.zoom/100)+'}');return q.join('\n');}
+function applyStyle(raw){
+  if(!STY_SITE0){var cs=getComputedStyle(document.documentElement);STY_SITE0={};['--gold','--gold-hi','--red','--bg','--tx'].forEach(function(k){STY_SITE0[k]=(cs.getPropertyValue(k)||'').trim();});}
+  STY=styClean(raw);var st=document.getElementById('ktSty');if(!st){st=document.createElement('style');st.id='ktSty';document.head.appendChild(st);}st.textContent=styCss(STY);
+  try{var br=document.querySelector('.brand');if(br){if(!BRAND0){var s0=br.querySelector('small');BRAND0=[br.childNodes[0].nodeValue,s0?s0.textContent:''];}
+    br.childNodes[0].nodeValue=STY.title||BRAND0[0];var s1=br.querySelector('small');if(s1)s1.textContent=STY.sub||BRAND0[1];}}catch(e){}
+}
+function styVal(d){var k=d[0];if(STY[k]!==undefined)return STY[k];if(d[2]==='c'&&String(d[3]).indexOf('--')===0){var h=(STY_SITE0&&STY_SITE0[d[3]])||'';return /^#[0-9a-fA-F]{6}$/.test(h)?h:'#000000';}return d[3];}
+function styCh(k,v){var o=Object.assign({},STY);if(v===''||v===null)delete o[k];else o[k]=v;applyStyle(o);var l=document.getElementById('sv_'+k);if(l)l.textContent=v;}
+async function styPub(){var ok=await pubDoc(function(d){d.sty=STY;});toast(ok?'🎨 Görünüm tüm cihazlara gönderildi':'⚠️ Yalnız bu cihazda kaldı');}
+async function styReset(){applyStyle({});var ok=await pubDoc(function(d){delete d.sty;});toast(ok?'Varsayılan görünüme dönüldü':'⚠️ Yalnız bu cihazda sıfırlandı');renderExtraAyar();}
+(function(){var r0=renderExtraAyar;renderExtraAyar=function(){r0();if(ST.me!=='Yönetici')return;var box=document.getElementById('extraAyar');if(!box)return;
+  var h='<div class="box" style="margin:10px 14px"><h3>🎨 Görünüm / site düzenleme</h3><p style="font-size:13px;color:var(--mut)">Özet yazılarının boyut ve renkleri, site renkleri ve başlığı. Değişiklik anında bu telefonda görünür; “Yayınla” ile tüm cihazlara gider.</p>';
+  STY_DEF.forEach(function(g){h+='<div class="sec" style="margin:10px 0 4px">'+g[0]+'</div>';g[1].forEach(function(d){var k=d[0],v=styVal(d);
+    var inp=d[2]==='c'?'<input type="color" value="'+v+'" oninput="styCh(\''+k+'\',this.value)">':d[2]==='n'?'<input type="range" min="'+d[4]+'" max="'+d[5]+'" value="'+v+'" oninput="styCh(\''+k+'\',+this.value)" style="flex:1"><b id="sv_'+k+'" style="min-width:34px;text-align:right">'+v+'</b>':'<input type="text" maxlength="28" value="'+esc(v)+'" onchange="styCh(\''+k+'\',this.value)" style="flex:1">';
+    h+='<div style="display:flex;gap:8px;align-items:center;margin:6px 0"><span style="flex:0 0 46%;font-size:14px">'+d[1]+'</span>'+inp+'</div>';});});
+  h+='<div style="display:flex;gap:8px;margin-top:10px"><button class="bt gold" style="margin:0;padding:11px" onclick="styPub()">📤 Yayınla</button><button class="bt g" style="margin:0;padding:11px" onclick="styReset()">↺ Varsayılan</button></div></div>';
+  box.insertAdjacentHTML('beforeend',h);};})();
 
 </script></body></html>
