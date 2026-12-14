@@ -520,6 +520,126 @@ body.recOn .pttBtn,body.recOn .wkPtt{filter:brightness(1.3)}#pushBtn{margin:6px 
 .gelN{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:8px;background:var(--gold);color:#000;font-size:15px;font-weight:900}
 .gelFis{font-size:24px;font-weight:900;text-align:center;border:3px solid currentColor;border-radius:8px;padding:4px 6px;margin:2px 0 6px}
 
+.mz{font-size:9px;opacity:.65;margin-left:4px;font-weight:600;letter-spacing:.3px}
+.sl.red,.sl.red .lt,.sl.red i{color:#ff4d4d!important}.sl.red .n{color:#ff4d4d}
+#kdsSum.k3on{padding:10px 10px 0;max-width:none}.k3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start}
+.k3c{min-width:0}.k3h{display:flex;gap:8px;align-items:baseline;color:var(--gold-hi);font-weight:800;font-size:17px;margin-bottom:6px;border-bottom:2px solid var(--gold-hi);padding-bottom:4px}.k3h span{font-size:11px;font-weight:600;opacity:.8}.k3h em{margin-left:auto;font-style:normal;font-size:13px}
+.k3c .sum{max-width:none;margin:0 0 10px}.k3c .sl{font-size:16px}.k3r{display:block}.k3e{color:var(--mut2);padding:20px 0;text-align:center}
+
+#walkFab{position:fixed;right:14px;bottom:calc(146px + env(safe-area-inset-bottom));z-index:70;width:56px;height:56px;border-radius:50%;border:1px solid rgba(236,213,146,.5);background:linear-gradient(180deg,#2a2218,#15110c);color:#fff;font-size:26px;box-shadow:0 6px 18px rgba(0,0,0,.5);display:none}
+body.staffOn #walkFab{display:block}body.kdsOn #walkFab{display:none}
+#walkie{position:fixed;inset:0;z-index:300;background:rgba(8,6,5,.96);display:none;align-items:center;justify-content:center}#walkie.on{display:flex}
+.wkIn{width:min(440px,100%);padding:18px;max-height:100%;overflow:auto}.wkHd{display:flex;justify-content:space-between;align-items:center;font-size:20px;margin-bottom:10px}
+.wkCh{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:10px 0}
+.wkPtt{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:210px;height:210px;margin:14px auto;border-radius:50%;border:3px solid var(--gold-hi,#ecd592);background:radial-gradient(circle at 35% 30%,#8c1f2b,#4a0f17);color:#fff;font-size:22px;font-weight:900;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.wkPtt small{font-size:13px;font-weight:600;opacity:.8}.wkPtt.rec{background:radial-gradient(circle at 35% 30%,#e0242f,#8c1f2b);box-shadow:0 0 0 10px rgba(224,36,47,.25)}
+.wkSt{text-align:center;min-height:22px;color:var(--gold-hi,#ecd592);font-size:15px}.wkAuto{display:block;text-align:center;margin:8px 0;font-size:14px;color:var(--mut)}
+.audRow{display:flex;gap:8px;padding:8px 14px 0}.audRow select{flex:0 0 auto;max-width:120px}.pttBtn{flex:1;background:var(--red);color:#fff;border:1px solid rgba(236,213,146,.4);border-radius:12px;padding:12px;font-weight:800;touch-action:none;user-select:none;-webkit-user-select:none}
+body.recOn .pttBtn,body.recOn .wkPtt{filter:brightness(1.3)}#pushBtn{margin:6px 14px 0}
+
+@keyframes blk{0%,49%{background:#3a0707;box-shadow:0 0 0 3px #ff4d4d}50%,100%{background:#a10f0f;box-shadow:0 0 14px 4px #ff4d4d}}
+.fisw.blink,.ord.blink,.sl.blink{animation:blk 1s linear infinite}
+.sureRow{margin:6px 0;font-weight:700;color:var(--gold-hi);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ord.blink .sureRow,.fisw.blink .age{color:#fff}
+.sureB{display:inline-flex;gap:6px}.sureB button{background:#2a1a1a;color:var(--gold-hi);border:1px solid var(--gold);border-radius:8px;padding:6px 10px;font-weight:800;font-size:14px}
+.gelBig{font-size:28px;font-weight:900;color:var(--gold-hi);margin-bottom:8px;letter-spacing:.3px}
+.gelN{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:8px;background:var(--gold);color:#000;font-size:15px;font-weight:900}
+.gelFis{font-size:24px;font-weight:900;text-align:center;border:3px solid currentColor;border-radius:8px;padding:4px 6px;margin:2px 0 6px}
+
+.platH{font-weight:900;font-size:15px;letter-spacing:1px;margin-bottom:4px;color:#c9a0ff}.gelBox.ty .platH{color:#ffa94d}
+.gelFis.ys{border-color:#9b59ff}.gelFis.ty{border-color:#ff9a2e}
+.kdsLn{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0 10px;font-size:13px;color:var(--mut)}.kdsLn a{text-decoration:none;font-size:13px}
+
+.mz{font-size:9px;opacity:.65;margin-left:4px;font-weight:600;letter-spacing:.3px}
+.sl.red,.sl.red .lt,.sl.red i{color:#ff4d4d!important}.sl.red .n{color:#ff4d4d}
+#kdsSum.k3on{padding:10px 10px 0;max-width:none}.k3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start}
+.k3c{min-width:0}.k3h{display:flex;gap:8px;align-items:baseline;color:var(--gold-hi);font-weight:800;font-size:17px;margin-bottom:6px;border-bottom:2px solid var(--gold-hi);padding-bottom:4px}.k3h span{font-size:11px;font-weight:600;opacity:.8}.k3h em{margin-left:auto;font-style:normal;font-size:13px}
+.k3c .sum{max-width:none;margin:0 0 10px}.k3c .sl{font-size:16px}.k3r{display:block}.k3e{color:var(--mut2);padding:20px 0;text-align:center}
+
+#walkFab{position:fixed;right:14px;bottom:calc(146px + env(safe-area-inset-bottom));z-index:70;width:56px;height:56px;border-radius:50%;border:1px solid rgba(236,213,146,.5);background:linear-gradient(180deg,#2a2218,#15110c);color:#fff;font-size:26px;box-shadow:0 6px 18px rgba(0,0,0,.5);display:none}
+body.staffOn #walkFab{display:block}body.kdsOn #walkFab{display:none}
+#walkie{position:fixed;inset:0;z-index:300;background:rgba(8,6,5,.96);display:none;align-items:center;justify-content:center}#walkie.on{display:flex}
+.wkIn{width:min(440px,100%);padding:18px;max-height:100%;overflow:auto}.wkHd{display:flex;justify-content:space-between;align-items:center;font-size:20px;margin-bottom:10px}
+.wkCh{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:10px 0}
+.wkPtt{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:210px;height:210px;margin:14px auto;border-radius:50%;border:3px solid var(--gold-hi,#ecd592);background:radial-gradient(circle at 35% 30%,#8c1f2b,#4a0f17);color:#fff;font-size:22px;font-weight:900;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.wkPtt small{font-size:13px;font-weight:600;opacity:.8}.wkPtt.rec{background:radial-gradient(circle at 35% 30%,#e0242f,#8c1f2b);box-shadow:0 0 0 10px rgba(224,36,47,.25)}
+.wkSt{text-align:center;min-height:22px;color:var(--gold-hi,#ecd592);font-size:15px}.wkAuto{display:block;text-align:center;margin:8px 0;font-size:14px;color:var(--mut)}
+.audRow{display:flex;gap:8px;padding:8px 14px 0}.audRow select{flex:0 0 auto;max-width:120px}.pttBtn{flex:1;background:var(--red);color:#fff;border:1px solid rgba(236,213,146,.4);border-radius:12px;padding:12px;font-weight:800;touch-action:none;user-select:none;-webkit-user-select:none}
+body.recOn .pttBtn,body.recOn .wkPtt{filter:brightness(1.3)}#pushBtn{margin:6px 14px 0}
+
+@keyframes blk{0%,49%{background:#3a0707;box-shadow:0 0 0 3px #ff4d4d}50%,100%{background:#a10f0f;box-shadow:0 0 14px 4px #ff4d4d}}
+.fisw.blink,.ord.blink,.sl.blink{animation:blk 1s linear infinite}
+.sureRow{margin:6px 0;font-weight:700;color:var(--gold-hi);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ord.blink .sureRow,.fisw.blink .age{color:#fff}
+.sureB{display:inline-flex;gap:6px}.sureB button{background:#2a1a1a;color:var(--gold-hi);border:1px solid var(--gold);border-radius:8px;padding:6px 10px;font-weight:800;font-size:14px}
+.gelBig{font-size:28px;font-weight:900;color:var(--gold-hi);margin-bottom:8px;letter-spacing:.3px}
+.gelN{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:8px;background:var(--gold);color:#000;font-size:15px;font-weight:900}
+.gelFis{font-size:24px;font-weight:900;text-align:center;border:3px solid currentColor;border-radius:8px;padding:4px 6px;margin:2px 0 6px}
+
+.platH{font-weight:900;font-size:15px;letter-spacing:1px;margin-bottom:4px;color:#c9a0ff}.gelBox.ty .platH{color:#ffa94d}
+.gelFis.ys{border-color:#9b59ff}.gelFis.ty{border-color:#ff9a2e}
+.kdsLn{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0 10px;font-size:13px;color:var(--mut)}.kdsLn a{text-decoration:none;font-size:13px}
+
+.mz{font-size:9px;opacity:.65;margin-left:4px;font-weight:600;letter-spacing:.3px}
+.sl.red,.sl.red .lt,.sl.red i{color:#ff4d4d!important}.sl.red .n{color:#ff4d4d}
+#kdsSum.k3on{padding:10px 10px 0;max-width:none}.k3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start}
+.k3c{min-width:0}.k3h{display:flex;gap:8px;align-items:baseline;color:var(--gold-hi);font-weight:800;font-size:17px;margin-bottom:6px;border-bottom:2px solid var(--gold-hi);padding-bottom:4px}.k3h span{font-size:11px;font-weight:600;opacity:.8}.k3h em{margin-left:auto;font-style:normal;font-size:13px}
+.k3c .sum{max-width:none;margin:0 0 10px}.k3c .sl{font-size:16px}.k3r{display:block}.k3e{color:var(--mut2);padding:20px 0;text-align:center}
+
+#walkFab{position:fixed;right:14px;bottom:calc(146px + env(safe-area-inset-bottom));z-index:70;width:56px;height:56px;border-radius:50%;border:1px solid rgba(236,213,146,.5);background:linear-gradient(180deg,#2a2218,#15110c);color:#fff;font-size:26px;box-shadow:0 6px 18px rgba(0,0,0,.5);display:none}
+body.staffOn #walkFab{display:block}body.kdsOn #walkFab{display:none}
+#walkie{position:fixed;inset:0;z-index:300;background:rgba(8,6,5,.96);display:none;align-items:center;justify-content:center}#walkie.on{display:flex}
+.wkIn{width:min(440px,100%);padding:18px;max-height:100%;overflow:auto}.wkHd{display:flex;justify-content:space-between;align-items:center;font-size:20px;margin-bottom:10px}
+.wkCh{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:10px 0}
+.wkPtt{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:210px;height:210px;margin:14px auto;border-radius:50%;border:3px solid var(--gold-hi,#ecd592);background:radial-gradient(circle at 35% 30%,#8c1f2b,#4a0f17);color:#fff;font-size:22px;font-weight:900;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.wkPtt small{font-size:13px;font-weight:600;opacity:.8}.wkPtt.rec{background:radial-gradient(circle at 35% 30%,#e0242f,#8c1f2b);box-shadow:0 0 0 10px rgba(224,36,47,.25)}
+.wkSt{text-align:center;min-height:22px;color:var(--gold-hi,#ecd592);font-size:15px}.wkAuto{display:block;text-align:center;margin:8px 0;font-size:14px;color:var(--mut)}
+.audRow{display:flex;gap:8px;padding:8px 14px 0}.audRow select{flex:0 0 auto;max-width:120px}.pttBtn{flex:1;background:var(--red);color:#fff;border:1px solid rgba(236,213,146,.4);border-radius:12px;padding:12px;font-weight:800;touch-action:none;user-select:none;-webkit-user-select:none}
+body.recOn .pttBtn,body.recOn .wkPtt{filter:brightness(1.3)}#pushBtn{margin:6px 14px 0}
+
+@keyframes blk{0%,49%{background:#3a0707;box-shadow:0 0 0 3px #ff4d4d}50%,100%{background:#a10f0f;box-shadow:0 0 14px 4px #ff4d4d}}
+.fisw.blink,.ord.blink,.sl.blink{animation:blk 1s linear infinite}
+.sureRow{margin:6px 0;font-weight:700;color:var(--gold-hi);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ord.blink .sureRow,.fisw.blink .age{color:#fff}
+.sureB{display:inline-flex;gap:6px}.sureB button{background:#2a1a1a;color:var(--gold-hi);border:1px solid var(--gold);border-radius:8px;padding:6px 10px;font-weight:800;font-size:14px}
+.gelBig{font-size:28px;font-weight:900;color:var(--gold-hi);margin-bottom:8px;letter-spacing:.3px}
+.gelN{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:8px;background:var(--gold);color:#000;font-size:15px;font-weight:900}
+.gelFis{font-size:24px;font-weight:900;text-align:center;border:3px solid currentColor;border-radius:8px;padding:4px 6px;margin:2px 0 6px}
+
+.platH{font-weight:900;font-size:15px;letter-spacing:1px;margin-bottom:4px;color:#c9a0ff}.gelBox.ty .platH{color:#ffa94d}
+.gelFis.ys{border-color:#9b59ff}.gelFis.ty{border-color:#ff9a2e}
+.kdsLn{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0 10px;font-size:13px;color:var(--mut)}.kdsLn a{text-decoration:none;font-size:13px}
+
+.mz{font-size:9px;opacity:.65;margin-left:4px;font-weight:600;letter-spacing:.3px}
+.sl.red,.sl.red .lt,.sl.red i{color:#ff4d4d!important}.sl.red .n{color:#ff4d4d}
+#kdsSum.k3on{padding:10px 10px 0;max-width:none}.k3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start}
+.k3c{min-width:0}.k3h{display:flex;gap:8px;align-items:baseline;color:var(--gold-hi);font-weight:800;font-size:17px;margin-bottom:6px;border-bottom:2px solid var(--gold-hi);padding-bottom:4px}.k3h span{font-size:11px;font-weight:600;opacity:.8}.k3h em{margin-left:auto;font-style:normal;font-size:13px}
+.k3c .sum{max-width:none;margin:0 0 10px}.k3c .sl{font-size:16px}.k3r{display:block}.k3e{color:var(--mut2);padding:20px 0;text-align:center}
+
+#walkFab{position:fixed;right:14px;bottom:calc(146px + env(safe-area-inset-bottom));z-index:70;width:56px;height:56px;border-radius:50%;border:1px solid rgba(236,213,146,.5);background:linear-gradient(180deg,#2a2218,#15110c);color:#fff;font-size:26px;box-shadow:0 6px 18px rgba(0,0,0,.5);display:none}
+body.staffOn #walkFab{display:block}body.kdsOn #walkFab{display:none}
+#walkie{position:fixed;inset:0;z-index:300;background:rgba(8,6,5,.96);display:none;align-items:center;justify-content:center}#walkie.on{display:flex}
+.wkIn{width:min(440px,100%);padding:18px;max-height:100%;overflow:auto}.wkHd{display:flex;justify-content:space-between;align-items:center;font-size:20px;margin-bottom:10px}
+.wkCh{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:10px 0}
+.wkPtt{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:210px;height:210px;margin:14px auto;border-radius:50%;border:3px solid var(--gold-hi,#ecd592);background:radial-gradient(circle at 35% 30%,#8c1f2b,#4a0f17);color:#fff;font-size:22px;font-weight:900;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.wkPtt small{font-size:13px;font-weight:600;opacity:.8}.wkPtt.rec{background:radial-gradient(circle at 35% 30%,#e0242f,#8c1f2b);box-shadow:0 0 0 10px rgba(224,36,47,.25)}
+.wkSt{text-align:center;min-height:22px;color:var(--gold-hi,#ecd592);font-size:15px}.wkAuto{display:block;text-align:center;margin:8px 0;font-size:14px;color:var(--mut)}
+.audRow{display:flex;gap:8px;padding:8px 14px 0}.audRow select{flex:0 0 auto;max-width:120px}.pttBtn{flex:1;background:var(--red);color:#fff;border:1px solid rgba(236,213,146,.4);border-radius:12px;padding:12px;font-weight:800;touch-action:none;user-select:none;-webkit-user-select:none}
+body.recOn .pttBtn,body.recOn .wkPtt{filter:brightness(1.3)}#pushBtn{margin:6px 14px 0}
+
+@keyframes blk{0%,49%{background:#3a0707;box-shadow:0 0 0 3px #ff4d4d}50%,100%{background:#a10f0f;box-shadow:0 0 14px 4px #ff4d4d}}
+.fisw.blink,.ord.blink,.sl.blink{animation:blk 1s linear infinite}
+.sureRow{margin:6px 0;font-weight:700;color:var(--gold-hi);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ord.blink .sureRow,.fisw.blink .age{color:#fff}
+.sureB{display:inline-flex;gap:6px}.sureB button{background:#2a1a1a;color:var(--gold-hi);border:1px solid var(--gold);border-radius:8px;padding:6px 10px;font-weight:800;font-size:14px}
+.gelBig{font-size:28px;font-weight:900;color:var(--gold-hi);margin-bottom:8px;letter-spacing:.3px}
+.gelN{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:8px;background:var(--gold);color:#000;font-size:15px;font-weight:900}
+.gelFis{font-size:24px;font-weight:900;text-align:center;border:3px solid currentColor;border-radius:8px;padding:4px 6px;margin:2px 0 6px}
+
+.platH{font-weight:900;font-size:15px;letter-spacing:1px;margin-bottom:4px;color:#c9a0ff}.gelBox.ty .platH{color:#ffa94d}
+.gelFis.ys{border-color:#9b59ff}.gelFis.ty{border-color:#ff9a2e}
+.kdsLn{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0 10px;font-size:13px;color:var(--mut)}.kdsLn a{text-decoration:none;font-size:13px}
+
 #sh2{z-index:210}#sh3{z-index:220}
 .sum .empty1{color:#6b5f4c}
 .conn{display:none}body.staffOn .conn{display:inline-block}.sl i{white-space:nowrap}
@@ -625,9 +745,9 @@ function buildSummary(orders){
 }
 // ===== v13: 2 MUTFAK + FİŞ =====
 // Mutfak 1 = Kokoreç   Mutfak 2 = Köfte • Sucuk   Mutfak 3 = Tantuni (Et + Tavuk). İçecekler, siparişteki ilk yemeğin fişine eklenir.
-const KDESC={1:'Kokoreç',2:'Köfte • Sucuk',3:'Tantuni • Et • Tavuk',4:'Tüm Mutfaklar'};
+const KDESC={1:'Kokoreç',2:'Köfte • Sucuk',3:'Tantuni • Et • Tavuk',4:'Tüm Mutfaklar',5:'Yemeksepeti',6:'Trendyol'};
 const FIS_MASA=false; // true yaparsan fişe masa numarası da basılır
-const _mq=new URLSearchParams(location.search).get('mutfak')||'0';const KDS=_mq==='tum'?4:(parseInt(_mq)||0);
+const _mq=new URLSearchParams(location.search).get('mutfak')||'0';const KDS=(_mq==='tum'||/^[1-3](?:[-+,][1-3])+$/.test(_mq))?4:_mq==='ys'?5:_mq==='ty'?6:(parseInt(_mq)||0);var KSEL=/^[1-3](?:[-+,][1-3])+$/.test(_mq)?_mq.split(/[-+,]/).map(Number).filter(function(v,i,a){return a.indexOf(v)===i;}).sort():[1,2,3];
 const FIS={};
 const esc=t=>String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function kitchenOfCat(c){return c==='kokorec'?1:(c==='kofte'||c==='sucuk')?2:(c==='tantuniEt'||c==='tantuniTavuk')?3:1;}
@@ -882,7 +1002,8 @@ function buildFlat(doc){
   (doc.add||[]).forEach(a=>{if(!a||!a.id||!sn(a.n))return;flat.push({it:{id:String(a.id).replace(/[^a-z0-9]/gi,'').slice(0,20),n:sn(a.n),p:Math.max(0,Math.min(99999,+a.p||0)),img:'🍽️',d:'',o:(a.o||[]).map(sn).filter(Boolean),x:(a.x||[]).map(sn).filter(Boolean),im:goodImg(a.im)?a.im:undefined},cat:a.cat,group:sn(a.g)||'Diğer',sub:'',hide:!!a.hide,baseName:sn(a.n),isNew:true});});
   return flat;
 }
-function applyMenu(doc){
+var PLAT={};
+function applyMenu(doc){try{PLAT=(doc&&doc.plat)||{};}catch(e){}
   try{if(doc&&doc.cnt&&typeof applyRoles==='function')applyRoles(doc.cnt);}catch(e){}
   try{if(typeof applyStyle==='function')applyStyle(doc&&doc.sty);}catch(e){}
   try{if(doc&&doc.names&&typeof doc.names==='object'){const n={...DEFAULT_NAMES};Object.keys(DEFAULT_NAMES).forEach(k=>{if(doc.names[k]&&sn(doc.names[k]))n[k]=sn(doc.names[k]);});localStorage.setItem('kurttepe_names',JSON.stringify(n));if(typeof refreshNames==='function')refreshNames();}}catch(e){}
@@ -909,8 +1030,8 @@ const lsig=i=>i.n+'~'+i.opt.slice().sort().join(',');
 const EXCL=[['Acılı','Acısız'],['Ekmekli','Ekmeksiz'],['Yumuşak','Orta Pişim','Kızarmış','Kıtır']];
 const FULL=['Yönetici','Usta 1','Usta 2','Garson 1'];
 const isFull=r=>FULL.includes(r);
-var SURE={};var tname=m=>{const b=m%100,k=Math.floor(m/100)+1;return (b<=25?'Masa '+b:b<=30?'Paket '+(b-25):'Gel Al '+(b-30))+(k>1?' • Hesap '+k:'');};
-const isPak=m=>m>=26&&m<=30;const isGel=m=>m>=31&&m<=35;
+var SURE={};var tname=m=>{const b=m%100,k=Math.floor(m/100)+1;return (b<=25?'Masa '+b:b<=30?'Paket '+(b-25):b<=35?'Gel Al '+(b-30):b<=40?'Yemeksepeti '+(b-35):'Trendyol '+(b-40))+(k>1?' • Hesap '+k:'');};
+const isPak=m=>m>=26&&m<=30;const isGel=m=>m>=31&&m<=35;const isYs=m=>m>=36&&m<=40,isTy=m=>m>=41&&m<=45,isPl=m=>m>=36&&m<=45;
 const accM=(b,k)=>b+(k-1)*100;
 const accOf=m=>Math.floor(m/100)+1;
 const money=n=>Number(n||0).toLocaleString('tr-TR')+'₺';
@@ -1315,18 +1436,18 @@ function renderStaff(force){
   if(ST.tab==='ayar')afterAyar();
 }
 function tileHtml(m){
-  const t=tableInfo(m),full=t.orders.length>0,lab=m<=25?m:(m<=30?'P'+(m-25):'G'+(m-30));
+  const t=tableInfo(m),full=t.orders.length>0,lab=m<=25?m:(m<=30?'P'+(m-25):m<=35?'G'+(m-30):m<=40?'Y'+(m-35):'T'+(m-40));
   let ic='',cls='empty';
   if(full){if(m>25){ic=DST[dstate(m,t).k][0];cls='full '+(['Hazırlanıyor','Yolda'].includes(dstate(m,t).k)?'wt':'rdy');}else{ic=t.wait?'🍳':t.unserved?'✅':'🍽️';cls='full '+(t.wait?'wt':t.unserved?'rdy':'sv');}}
   return `<button class="tile ${cls}" onclick="masaSheet(${m})"><span class="tn">${lab}</span><span class="ta">${full?Math.round(t.total).toLocaleString('tr-TR')+'₺':'Boş'}</span><span class="ts">${ic}</span></button>`;
 }
 function masalarView(){
-  let dolu=0,tot=0;for(let m=1;m<=35;m++){const t=tableInfo(m);if(t.orders.length){dolu++;tot+=t.total;}}
+  let dolu=0,tot=0;for(let m=1;m<=45;m++){const t=tableInfo(m);if(t.orders.length){dolu++;tot+=t.total;}}
   let g1='',g2='';for(let m=1;m<=25;m++)g1+=tileHtml(m);for(let m=26;m<=30;m++)g2+=tileHtml(m);
   const ps=payStats(),showPay=canClose(ST.me);
   let list='';
   if(isFull(ST.me)||ST.me==='Kasa'){
-    const rows=[];for(let m=1;m<=35;m++){const t=tableInfo(m);if(t.orders.length)rows.push(`<div class="ord" onclick="masaSheet(${m})"><div class="oh"><span>${tname(m)}</span><b style="color:var(--gold-hi)">${money(t.total)}</b></div><div class="ol"><small>${esc(t.orders.map(o=>parseOzet(o.ozet).map(i=>i.q+' '+i.n).join(', ')).join(', ').slice(0,110))}</small></div></div>`);}
+    const rows=[];for(let m=1;m<=45;m++){const t=tableInfo(m);if(t.orders.length)rows.push(`<div class="ord" onclick="masaSheet(${m})"><div class="oh"><span>${tname(m)}</span><b style="color:var(--gold-hi)">${money(t.total)}</b></div><div class="ol"><small>${esc(t.orders.map(o=>parseOzet(o.ozet).map(i=>i.q+' '+i.n).join(', ')).join(', ').slice(0,110))}</small></div></div>`);}
     list=`<div class="sec">Tüm masa özeti <i>${rows.length}</i></div>${rows.join('')||'<div class="empty1">Açık masa yok</div>'}`;
   }
   return `<div class="stats"><div class="stat"><b>${dolu}</b><span>Dolu</span></div><div class="stat"><b>${money(tot)}</b><span>Açık hesap</span></div>${showPay?`<div class="stat"><b>${money(ps['Nakit']+ps['Kredi Kartı']+ps['IBAN'])}</b><span>Bugün tahsilat</span></div>`:''}</div>${showPay?`<div style="padding:4px 16px;color:var(--mut);font-size:14px">💵 ${money(ps['Nakit'])} • 💳 ${money(ps['Kredi Kartı'])} • 🏦 ${money(ps['IBAN'])}</div>`:''}<div class="sec">Masalar</div><div class="grid g5">${g1}</div><div class="sec">Paketler</div><div class="grid g5">${g2}</div>${list}`;
@@ -1346,8 +1467,8 @@ function islerView(){
 async function serve(oid){const o=ordById(oid);if(!o)return;ST.served.add(String(oid));renderStaff(true);if(ST.sheetMasa)masaSheet(ST.sheetMasa);await postRow('T|'+oid,ST.me,+o.masa_no);toast('Teslim edildi ✓');tick();}
 function setKit(k){ST.kit=k;renderStaff(true);}
 function mutfakView(){
-  const ord=pendingOrders(ST.kit),chips=[1,2,3,0].map(k=>`<button class="chip ${ST.kit===k?'on':''}" onclick="setKit(${k})">${k?'Mutfak '+k+' • '+KDESC[k]:'Tümü'}</button>`).join('');
-  return `<div class="chipRow">${chips}</div><div class="sumHead"><b>${ST.kit?'Mutfak '+ST.kit:'Tüm mutfaklar'} • ${fmt(sumCount(ord))} porsiyon</b><button class="tabBtn" onclick="printSum()">🖨️ Yazdır</button></div><div class="sum">${sumInner(ord)}</div><div class="sec">Fişler <i>${ord.length}</i></div><div class="sFis">${ord.map(x=>fisCard(x,false)).join('')||'<div class="empty1">Bekleyen fiş yok</div>'}</div><div class="sec">📺 Tam ekran mutfak ekranları</div><div class="cgrid" style="padding:8px 14px 14px"><a class="chip" href="?mutfak=1">Mutfak 1</a><a class="chip" href="?mutfak=2">Mutfak 2</a><a class="chip" href="?mutfak=3">Mutfak 3</a><a class="chip on" href="?mutfak=tum">Tüm mutfaklar</a></div>`;
+  const ord=pendingOrders(ST.kit),chips=[1,2,3,5,6,0].map(k=>`<button class="chip ${ST.kit===k?'on':''}" onclick="setKit(${k})">${k?kitLab(k):'Tümü'}</button>`).join('');
+  return `<div class="chipRow">${chips}</div>${kdsLinks()}<div class="sumHead"><b>${ST.kit?kitLab(ST.kit).split(' • ')[0]:'Tüm mutfaklar'} • ${fmt(sumCount(ord))} porsiyon</b><button class="tabBtn" onclick="printSum()">🖨️ Yazdır</button></div><div class="sum">${sumInner(ord)}</div><div class="sec">Fişler <i>${ord.length}</i></div><div class="sFis">${ord.map(x=>fisCard(x,false)).join('')||'<div class="empty1">Bekleyen fiş yok</div>'}</div><div class="sec">📺 Tam ekran mutfak ekranları</div><div class="cgrid" style="padding:8px 14px 14px"><a class="chip" href="?mutfak=1">Mutfak 1</a><a class="chip" href="?mutfak=2">Mutfak 2</a><a class="chip" href="?mutfak=3">Mutfak 3</a><a class="chip on" href="?mutfak=tum">Tüm mutfaklar</a></div>`;
 }
 /* --- KURYE TAKİP --- */
 async function setKurye(status,text){await postRow(`Y|${ST.me}|${status}|${clean(text)}`,ST.me,0);if(status==='Diğer')await sendPoke('*Tam','Kurye',nm(ST.me)+': '+text,ST.me);if(status==='Geri')await sendPoke('Yönetici','Kurye','🛵 '+nm(ST.me)+': dönüş yolunda',ST.me);toast(text);await tick();renderStaff(true);}
@@ -1435,7 +1556,7 @@ function pkSet(m,f,v){const inf={...infoOf(m)};inf[f]=clean(v);pkSave(m,inf);}
 function masaSheet(m){
   ST.sheetMasa=m;const t=tableInfo(m),can=canEditOrd(ST.me),cl=canClose(ST.me);
   let h=`<div class="sh"><h3>${tname(m)}</h3><button onclick="closeSheet(1)">Kapat</button></div><div style="padding:12px 16px 2px"><div class="tot" style="margin:0 0 6px"><span>Hesap</span><b>${money(t.total)}</b></div>${can?`<button class="bt gold" onclick="openPicker(${m})">＋ Ürün ekle</button>`:''}</div>`;
-  if(isPak(m))h+=paketPanel(m);else if(isGel(m))h+=gelPanel(m);else h+=accBar(m);
+  if(isPak(m))h+=paketPanel(m);else if(isGel(m)||isPl(m))h+=gelPanel(m);else h+=accBar(m);
   if(!t.orders.length)h+='<div class="empty1">'+(isPak(m)?'Açık paket yok':'Masa boş')+'</div>';
   t.orders.forEach(o=>{
     const sv=isServed(o),b=o.durum!=='hazir'?'<span class="st w">🍳 Mutfakta</span>':sv?'<span class="st ok">🍽️ Teslim edildi</span>':'<span class="st ok">✅ Hazır</span>';
@@ -1531,16 +1652,16 @@ function buildSum(orders){
   orders.forEach(o=>parseOzet(o.ozet).forEach(it=>{
     if(isDrinkLine(it))return;const sig=lsig(it),key0=String(o.id)+'|'+sig;if(ST.done.has(key0))return;
     const li=lineInfo(it),w=(ITEM_BY_NAME[it.n]||{}).w||1,g=G[li.g]||(G[li.g]={q:0,L:{}});g.q+=it.q*w;
-    const kp=isPak(+o.masa_no%100),gp=isGel(+o.masa_no%100),hp=it.opt.includes('Paket'),tag=kp?2:gp?3:hp?1:0;
-    let lab=li.label.replace(/(^|\s)paket(?=\s|$)/g,' ').replace(/\s+/g,' ').trim();if(kp)lab=('kurye paket '+lab).trim();else if(gp)lab=('gel al '+lab).trim();else if(hp)lab=('paket '+lab).trim();
+    const kp=isPak(+o.masa_no%100),gp=isGel(+o.masa_no%100),pl=isPl(+o.masa_no%100),isy=isYs(+o.masa_no%100),hp=it.opt.includes('Paket'),tag=kp?2:gp?3:pl?(isy?4:5):hp?1:0;
+    let lab=li.label.replace(/(^|\s)paket(?=\s|$)/g,' ').replace(/\s+/g,' ').trim();if(kp)lab=('kurye paket '+lab).trim();else if(gp)lab=('gel al '+lab).trim();else if(pl)lab=((isy?'yemeksepeti ':'trendyol ')+lab).trim();else if(hp)lab=('paket '+lab).trim();
     const key=lab+'||'+o.garson,l=g.L[key]||(g.L[key]={w:w,q:0,label:lab,garson:o.garson,s:[li.s[0],tag,li.s[1]],refs:[],ms:new Set(),ts:Infinity});
     l.q+=it.q;l.ms.add(+o.masa_no);l.refs.push(key0);l.ts=Math.min(l.ts,tsOf(o)||Date.now());if(sureLeft(o)<=0)l.ex=1;
   }));
   const cmp=(a,b)=>(a.s[0]-b.s[0])||(a.s[1]-b.s[1])||(a.s[2]-b.s[2])||a.label.localeCompare(b.label,'tr')||a.garson.localeCompare(b.garson,'tr');
   return Object.keys(G).sort((a,b)=>GROUPS.indexOf(a)-GROUPS.indexOf(b)).map(k=>({g:k,q:G[k].q,lines:Object.values(G[k].L).sort(cmp)}));
 }
-function mzLab(m){var b=m%100;return b>30?'G'+(b-30):b>25?'P'+(b-25):'M'+b;}
-function gelTag(ms){var r=[];ms.forEach(function(m){if(m%100>30){var n=((infoOf(m)||{}).n||[])[0];if(n)r.push(n);}});return r.length?'<b class="gelN">🛍️ '+r.map(esc).join(', ')+'</b>':'';}
+function mzLab(m){var b=m%100;return b>40?'T'+(b-40):b>35?'Y'+(b-35):b>30?'G'+(b-30):b>25?'P'+(b-25):'M'+b;}
+function gelTag(ms){var r=[];ms.forEach(function(m){var b=m%100;if(b>30){var n=gelName(m);var ic=b>40?'🟠 Trendyol':b>35?'🟣 Yemeksepeti':'🛍️';r.push(ic+(n?' '+n:''));}});return r.length?'<b class="gelN">'+r.map(esc).join(', ')+'</b>':'';}
 function sumInner(orders){
   const S=buildSum(orders),can=canMarkReady();if(!S.length)return'<div class="empty1" style="color:#6b5f4c">Bekleyen sipariş yok</div>';
   return S.map(g=>`<div class="sg"><div class="sgH"><span class="n">${fmt(g.q)}</span> ${esc(g.g)}</div>${g.lines.map(l=>{const mn=minsOf(l.ts);return `<div class="sl ${l.ex?'red blink':''}"><div class="lt"><span class="n">${l.q}</span> ${esc(l.label)} <i>(${esc(nm(l.garson))})</i>${gelTag(l.ms)}${l.w!==1?`<small class="wq">(${fmt(l.q*l.w)})</small>`:''}<small class="mz">${[...l.ms].map(mzLab).join(' ')}</small><small class="mn ${l.ex?'red':''}">${mn} dk</small></div>${can?`<button class="lr" onclick="lineReady('${encodeURIComponent(g.g+'¦'+l.label+'¦'+l.garson)}')">✓ Hazır</button>`:''}</div>`;}).join('')}</div>`).join('');
@@ -1568,7 +1689,7 @@ function kdsRedraw(){
   if(KDS===4){
     document.getElementById('kdsCount').textContent=orders.length+' bekleyen fiş';
     document.getElementById('kdsSum').className='k3on';
-    document.getElementById('kdsSum').innerHTML='<div class="k3">'+[1,2,3].map(k=>{const os=orders.filter(o=>kitchenOfRow(o)===k);return `<div class="k3c"><div class="k3h"><b>Mutfak ${k}</b> <span>${esc(KDESC[k])}</span> <em>${fmt(sumCount(os))} porsiyon</em></div><div class="sum">${sumInner(os)}</div><div class="krail k3r">${os.map(x=>fisCard(x,_kdsFresh.has(x.id))).join('')||'<div class="k3e">Bekleyen fiş yok</div>'}</div></div>`;}).join('')+'</div>';
+    document.getElementById('kdsSum').innerHTML=`<div class="k3" style="grid-template-columns:repeat(${KSEL.length},1fr)">`+KSEL.map(k=>{const os=orders.filter(o=>kitchenOfRow(o)===k);return `<div class="k3c"><div class="k3h"><b>Mutfak ${k}</b> <span>${esc(KDESC[k])}</span> <em>${fmt(sumCount(os))} porsiyon</em></div><div class="sum">${sumInner(os)}</div><div class="krail k3r">${os.map(x=>fisCard(x,_kdsFresh.has(x.id))).join('')||'<div class="k3e">Bekleyen fiş yok</div>'}</div></div>`;}).join('')+'</div>';
     document.getElementById('kdsRail').innerHTML='';
     updateAges();return;
   }
@@ -1582,8 +1703,8 @@ async function loadKds(){
   if(rows===null){c.textContent='● Bağlantı yok';c.style.color='#ff6b6b';return;}
   c.textContent='● Canlı';c.style.color='#7dffa0';
   const d=digest(rows.concat(lsGet('kurttepe_lrows',[])));
-  Object.assign(ST,{done:d.done,orders:d.orders,served:d.served,closeAt:d.closeAt});
-  let orders=pendingOrders(KDS>=1&&KDS<=3?KDS:0);
+  Object.assign(ST,{done:d.done,orders:d.orders,served:d.served,closeAt:d.closeAt,info:Object.assign({},ST.info,d.info)});
+  let orders=pendingOrders(KDS>=1&&KDS<=3?KDS:KDS>=5?KDS:0);if(KDS===4)orders=orders.filter(o=>KSEL.indexOf(kitchenOfRow(o))>=0);
   const fresh=notifyNew(KDS,orders,true);
   const sig=orders.map(o=>o.id+':'+o.ozet).join(',')+'~'+d.done.size+'~'+Object.keys(d.sure).map(k=>k+':'+d.sure[k].m).join()+'~'+Math.floor(Date.now()/60000);
   if(sig!==kdsSig){kdsSig=sig;_kdsOrders=orders;_kdsFresh=fresh;kdsRedraw();}
@@ -1626,13 +1747,13 @@ function handleNewOrders(){
   ST.seenOrd=ids;ST.seenDr=dids;
 }
 /* çoklu hesap */
-function vtables(){const r=[];for(let b=1;b<=35;b++){const mx=(isPak(b)||isGel(b))?1:4;for(let k=1;k<=mx;k++){const m=accM(b,k);if(tableInfo(m).orders.length)r.push(m);}}return r;}
+function vtables(){const r=[];for(let b=1;b<=45;b++){const mx=(isPak(b)||b>30)?1:4;for(let k=1;k<=mx;k++){const m=accM(b,k);if(tableInfo(m).orders.length)r.push(m);}}return r;}
 function activeK(b){return ST.act[b]?ST.act[b].k:1;}
 function tableAll(b){const accs=[];let orders=[],total=0,wait=false,unserved=false,allServed=true;for(let k=1;k<=4;k++){const t=tableInfo(accM(b,k));if(t.orders.length){accs.push(k);orders=orders.concat(t.orders);total+=t.total;wait=wait||t.wait;unserved=unserved||t.unserved;if(!t.allServed)allServed=false;}}return{orders,total,wait,unserved,allServed:accs.length>0&&allServed,accs};}
 function pickAcc(b){if(isPak(b)||b>30)return b;const k=activeK(b);if(tableInfo(accM(b,k)).orders.length)return accM(b,k);for(let j=1;j<=4;j++)if(tableInfo(accM(b,j)).orders.length)return accM(b,j);return accM(b,k);}
 function openMasa(b){masaSheet(pickAcc(b));}
 function tileHtml(m){
-  const pk=isPak(m),t=pk?tableInfo(m):tableAll(m),full=t.orders.length>0,lab=m<=25?m:(m<=30?'P'+(m-25):'G'+(m-30));
+  const pk=isPak(m),t=pk?tableInfo(m):tableAll(m),full=t.orders.length>0,lab=m<=25?m:(m<=30?'P'+(m-25):m<=35?'G'+(m-30):m<=40?'Y'+(m-35):'T'+(m-40));
   let ic='',cls='empty';
   if(full){if(pk){const k=dstate(m,t).k;ic=DST[k][0];cls='full '+(['Hazırlanıyor','Yolda'].includes(k)?'wt':'rdy');}else{ic=t.wait?'🍳':t.unserved?'✅':'🍽️';cls='full '+(t.wait?'wt':t.unserved?'rdy':'sv');}}
   const ac=t.accs&&t.accs.length>1?`<span class="acb">${t.accs.length} hesap</span>`:'';
@@ -1657,14 +1778,14 @@ async function resetAcc(m){
 /* masalar */
 function masalarView(){
   const me=ST.me;const vt=vtables();const dolu=new Set(vt.map(m=>m%100)).size;let tot=0;vt.forEach(m=>{tot+=tableInfo(m).total;});
-  let g1='',g2='';for(let m=1;m<=25;m++)g1+=tileHtml(m);for(let m=26;m<=30;m++)g2+=tileHtml(m);let g3='';for(let m=31;m<=35;m++)g3+=tileHtml(m);
+  let g1='',g2='';for(let m=1;m<=25;m++)g1+=tileHtml(m);for(let m=26;m<=30;m++)g2+=tileHtml(m);let g3='';for(let m=31;m<=35;m++)g3+=tileHtml(m);let g4='',g5='';for(let m=36;m<=40;m++)g4+=tileHtml(m);for(let m=41;m<=45;m++)g5+=tileHtml(m);
   const ps=payStats(),showPay=canClose(me);
   const mine=isG(me)?[...new Set(ST.orders.filter(o=>o.garson===me&&isOpen(o)&&(+o.masa_no%100)<=25).map(o=>+o.masa_no%100))].sort((a,b)=>a-b):[];
   const rows=[];vt.forEach(m=>{const t=tableInfo(m);rows.push(`<div class="ord" onclick="masaSheet(${m})"><div class="oh"><span>${tname(m)}</span><b style="color:var(--gold-hi)">${money(t.total)}</b></div><div class="ol"><small>${esc(t.orders.map(o=>parseOzet(o.ozet).map(i=>i.q+' '+i.n).join(', ')).join(', ').slice(0,110))}</small></div></div>`);});
   const dr=drinkRows();
   return `<div class="stats"><div class="stat"><b>${dolu}</b><span>Dolu</span></div><div class="stat"><b>${money(tot)}</b><span>Açık hesap</span></div>${showPay?`<div class="stat"><b>${money(ps['Nakit']+ps['Kredi Kartı']+ps['IBAN'])}</b><span>Bugün tahsilat</span></div>`:''}</div>${showPay?`<div style="padding:4px 16px;color:var(--mut);font-size:14px">💵 ${money(ps['Nakit'])} • 💳 ${money(ps['Kredi Kartı'])} • 🏦 ${money(ps['IBAN'])}</div>`:''}
   ${mine.length?`<div class="sec">⭐ Masalarım <i>${mine.length}</i></div><div class="grid g5 mineG">${mine.map(tileHtml).join('')}</div>`:''}
-  <div class="sec">Masalar</div><div class="grid g5">${g1}</div><div class="sec">Paketler</div><div class="grid g5">${g2}</div><div class="sec">🛍️ Gel Al</div><div class="grid g5">${g3}</div>
+  <div class="sec">Masalar</div><div class="grid g5">${g1}</div><div class="sec">Paketler</div><div class="grid g5">${g2}</div><div class="sec">🛍️ Gel Al</div><div class="grid g5">${g3}</div><div class="sec">🟣 Yemeksepeti</div><div class="grid g5">${g4}</div><div class="sec">🟠 Trendyol</div><div class="grid g5">${g5}</div>
   <div class="sec">🥤 Masalardaki içecekler <i>${dr.length}</i></div><div class="cols2">${drinkList(dr,true)}</div>
   <div class="sec">Tüm masa özeti <i>${rows.length}</i></div><div class="cols2">${rows.join('')||'<div class="empty1">Açık masa yok</div>'}</div>`;
 }
@@ -2111,7 +2232,7 @@ async function styReset(){applyStyle({});var ok=await pubDoc(function(d){delete 
 
 /* v19g: Gel Al müşteri adı + sipariş süresi */
 function gelName(m){return ((infoOf(m)||{}).n||[])[0]||'';}
-(function(){var t0=tname;tname=function(m){var s=t0(m);if(m%100>30){var n=gelName(m);if(n)s=s.replace(/^(Gel Al \d)/,'$1 • '+n);}return s;};})();
+(function(){var t0=tname;tname=function(m){var s=t0(m);if(m%100>30){var n=gelName(m);if(n)s=s.replace(/^((Gel Al|Yemeksepeti|Trendyol) \d)/,'$1 • '+n);}return s;};})();
 function gelPanel(m){var n=gelName(m),can=canEditOrd(ST.me);
   return '<div class="ord gelBox">'+(n?'<div class="gelBig">🛍️ '+esc(n)+'</div>':'<div style="color:#ff8a8a;font-weight:700;margin-bottom:6px">Müşteri adını yaz (örn. Ahmet Bey)</div>')+
   (can?'<div style="display:flex;gap:8px"><input id="gelName" maxlength="30" placeholder="Müşteri adı" value="'+esc(n)+'" onkeydown="if(event.key===\'Enter\')gelSet('+m+',this.value)"><button class="qb" style="width:auto;padding:0 16px" onclick="gelSet('+m+',document.getElementById(\'gelName\').value)">Kaydet</button></div>':'')+'</div>';}
@@ -2126,12 +2247,44 @@ async function sureChg(oid,d){var o=ordById(oid)||FIS[oid];if(!o)return;var m=Ma
   try{updateAges();}catch(e){}if(ST.sheetMasa)masaSheet(ST.sheetMasa);try{kdsSig='';}catch(e){}
   await postRow('S|'+oid+'|'+m,ST.me,+o.masa_no);try{tick();}catch(e){}}
 (function(){
-  var f1=fisHtml;fisHtml=function(x){var h=f1(x);var mb=+x.masa_no;if(mb%100>30){var n=gelName(mb);if(n)h='<div class="gelFis">GEL AL: '+esc(n)+'</div>'+h;}return h;};
+  var f1=fisHtml;fisHtml=function(x){var h=f1(x);var mb=+x.masa_no;if(mb%100>30){var n=gelName(mb),bb=mb%100,pn=bb>40?'TRENDYOL':bb>35?'YEMEKSEPETİ':'GEL AL';if(n||bb>35)h='<div class="gelFis '+(bb>40?'ty':bb>35?'ys':'')+'">'+pn+(n?': '+esc(n):'')+'</div>'+h;}return h;};
   var c1=fisCard;fisCard=function(x,n){var h=c1(x,n);var s=sureOf(x),over=ageMin(x)>=s;
     h=h.replace(/^(<div class="fisw[^"]*?)\s*late/,'$1').replace(/^<div class="fisw/,'<div class="fisw'+(over?' late blink':''));
     h=h.replace(/(\d+) dk önce<\/span>/,'$1 dk önce • '+(s-ageMin(x)>0?'⏱ '+(s-ageMin(x))+' dk kaldı':'⏱ SÜRE DOLDU')+'</span>');
     h=h.replace('<span class="age" ','<span class="age" data-oid="'+esc(x.id)+'" data-s="'+s+'" ').replace('<button class="btnP"',sureBtns(x.id)+'<button class="btnP"');return h;};
   updateAges=function(){document.querySelectorAll('.fisw').forEach(function(w){var el=w.querySelector('.age');if(!el||!el.dataset.t)return;var a=Math.max(0,Math.floor((Date.now()-new Date(el.dataset.t).getTime())/60000));var s=el.dataset.oid&&SURE[el.dataset.oid]&&SURE[el.dataset.oid].m||+el.dataset.s||30,l=s-a;el.textContent=a+' dk önce • '+(l>0?'⏱ '+l+' dk kaldı':'⏱ SÜRE DOLDU');w.classList.toggle('late',l<=0);w.classList.toggle('blink',l<=0);});};
 })();
+
+/* v19h: Yemeksepeti / Trendyol */
+function platName(m){var b=m%100;return b>40?'Trendyol':b>35?'Yemeksepeti':'Gel Al';}
+function gelPanel(m){var n=gelName(m),can=canEditOrd(ST.me),pl=isPl(m%100);
+  return '<div class="ord gelBox '+(m%100>40?'ty':m%100>35?'ys':'')+'">'+(pl?'<div class="platH">'+(m%100>40?'🟠 TRENDYOL':'🟣 YEMEKSEPETİ')+'</div>':'')+(n?'<div class="gelBig">'+(pl?'':'🛍️ ')+esc(n)+'</div>':'<div style="color:#ff8a8a;font-weight:700;margin-bottom:6px">'+(pl?'Sipariş no / müşteri adını yaz':'Müşteri adını yaz (örn. Ahmet Bey)')+'</div>')+
+  (can?'<div style="display:flex;gap:8px"><input id="gelName" maxlength="30" placeholder="'+(pl?'Sipariş no / müşteri':'Müşteri adı')+'" value="'+esc(n)+'" onkeydown="if(event.key===\'Enter\')gelSet('+m+',this.value)"><button class="qb" style="width:auto;padding:0 16px" onclick="gelSet('+m+',document.getElementById(\'gelName\').value)">Kaydet</button></div>':'')+'</div>';}
+function platOf(o){var b=(+o.masa_no)%100;return b>40?6:b>35?5:0;}
+(function(){var p0=pendingOrders;pendingOrders=function(k){if(k===5||k===6)return ST.orders.filter(function(o){return o.durum==='yeni'&&!isDrinkOrd(o)&&!isClosed(o)&&platOf(o)===k;}).sort(function(x,y){return tsOf(x)-tsOf(y);});return p0(k);};})();
+function kitLab(k){return k===5?'🟣 Yemeksepeti':k===6?'🟠 Trendyol':'Mutfak '+k+' • '+KDESC[k];}
+function kdsLinks(){var L=[['1','Mutfak 1'],['2','Mutfak 2'],['3','Mutfak 3'],['tum','3 Mutfak yan yana'],['ys','🟣 Yemeksepeti'],['ty','🟠 Trendyol']];
+  return '<div class="kdsLn"><span>🖥️ Tam ekran:</span>'+L.map(function(x){return '<a class="chip" target="_blank" rel="noopener" href="?mutfak='+x[0]+'">'+x[1]+'</a>';}).join('')+'</div>';}
+function kdsPlatTitles(){if(KDS===4&&KSEL.length<3){var g0=function(i){return document.getElementById(i);},kt='Mutfak '+KSEL.join(' + ');if(g0('kdsGateTitle'))g0('kdsGateTitle').textContent=kt;if(g0('kdsGateSub'))g0('kdsGateSub').textContent=KSEL.map(function(k){return KDESC[k];}).join(' • ');if(g0('kdsTitle'))g0('kdsTitle').textContent=kt.toUpperCase();if(g0('kdsSub'))g0('kdsSub').textContent=KSEL.map(function(k){return KDESC[k];}).join(' • ').toLocaleUpperCase('tr-TR');document.title=kt+' • Kurttepe Kokoreç';return;}if(KDS<5)return;var t=KDS===5?'Yemeksepeti':'Trendyol',e=KDS===5?'🟣':'🟠';
+  var g=function(i){return document.getElementById(i);};
+  if(g('kdsGateTitle'))g('kdsGateTitle').textContent=t;if(g('kdsGateSub'))g('kdsGateSub').textContent=t+' siparişleri';
+  if(g('kdsTitle'))g('kdsTitle').textContent=e+' '+t.toLocaleUpperCase('tr-TR');if(g('kdsSub'))g('kdsSub').textContent=t.toLocaleUpperCase('tr-TR')+' SİPARİŞLERİ • TÜM MUTFAKLAR';
+  document.title=t+' • Kurttepe Kokoreç';}
+(function(){var i0=initKds;initKds=function(){i0();kdsPlatTitles();};var s0=kdsStart;kdsStart=async function(){await s0.apply(this,arguments);kdsPlatTitles();};})();
+
+/* v19i: platform paneli adresleri */
+function platUrl(k){var u=(PLAT&&PLAT[k])||'';return /^https:\/\/[^\s"'<>]+$/.test(u)?u:'';}
+function platOpen(k){var u=platUrl(k);if(!u){toast('Panel adresi girilmemiş (Yönetici → Ayarlar)');return;}window.open(u,'_blank','noopener');}
+async function platSave(){var g=function(i){return clean(document.getElementById(i).value||'');};var ys=g('platYs'),ty=g('platTy');
+  var bad=[ys,ty].some(function(u){return u&&!/^https:\/\/[^\s"'<>]+$/.test(u);});if(bad){toast('Adres https:// ile başlamalı');return;}
+  PLAT={ys:ys,ty:ty};var ok=await pubDoc(function(d){d.plat={ys:ys,ty:ty};});toast(ok?'Panel adresleri kaydedildi ✓':'⚠️ Yalnız bu cihaza kaydedildi');}
+(function(){var r0=renderExtraAyar;renderExtraAyar=function(){r0();if(ST.me!=='Yönetici')return;var box=document.getElementById('extraAyar');if(!box)return;
+  box.insertAdjacentHTML('beforeend','<div class="box" style="margin:10px 14px"><h3>🌐 Yemeksepeti / Trendyol panel adresi</h3><p style="font-size:13px;color:var(--mut)">Restoran panelinin internet adresini yapıştır (https:// ile). Platform ekranlarındaki “Paneli aç” düğmesi bu adresi ayrı sekmede açar.</p><input id="platYs" placeholder="Yemeksepeti panel adresi" value="'+esc(platUrl('ys'))+'" style="margin-bottom:8px"><input id="platTy" placeholder="Trendyol panel adresi" value="'+esc(platUrl('ty'))+'"><button class="bt gold" style="margin-top:10px" onclick="platSave()">Kaydet ve yayınla</button></div>');};})();
+(function(){var k0=kdsLinks;kdsLinks=function(){var h=k0();var x='';if(platUrl('ys'))x+='<button class="chip" onclick="platOpen(\'ys\')">🌐 Yemeksepeti paneli</button>';if(platUrl('ty'))x+='<button class="chip" onclick="platOpen(\'ty\')">🌐 Trendyol paneli</button>';return x?h.replace(/<\/div>$/,x+'</div>'):h;};
+  var t0=kdsPlatTitles;kdsPlatTitles=function(){t0();if(KDS<5)return;var kh=document.querySelector('#kdsMain .kh');if(kh&&!document.getElementById('platBtn')){var b=document.createElement('button');b.id='platBtn';b.className='tabBtn';b.textContent='🌐 Paneli aç';b.onclick=function(){platOpen(KDS===5?'ys':'ty');};var sp=kh.querySelector('.sp');kh.insertBefore(b,sp?sp.nextSibling:null);}};})();
+
+/* v19j: iki mutfak seçmeli tam ekran */
+(function(){var k1=kdsLinks;kdsLinks=function(){var h=k1();var P=[['1-2','Mutfak 1 + 2'],['2-3','Mutfak 2 + 3'],['1-3','Mutfak 1 + 3']];
+  return h+'<div class="kdsLn"><span>🖥️ İki mutfak yan yana:</span>'+P.map(function(x){return '<a class="chip" target="_blank" rel="noopener" href="?mutfak='+x[0]+'">'+x[1]+'</a>';}).join('')+'</div>';};})();
 
 </script></body></html>
