@@ -1,4 +1,4 @@
-const V='kurttepe-v19q';
+const V='kurttepe-v19r';
 const SHELL=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','icon-180.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()));});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()));});
@@ -12,7 +12,7 @@ self.addEventListener('push',e=>{
   const title=String(d.title||'Kurttepe Kokoreç').slice(0,80),body=String(d.body||'').slice(0,200),tag=String(d.tag||'kt');
   e.waitUntil(self.clients.matchAll({type:'window',includeUncontrolled:true}).then(cs=>{
     if(cs.some(c=>c.visibilityState==='visible'&&c.focused))return;
-    return self.registration.showNotification(title,{body,tag,icon:'icon-192.png',badge:'icon-192.png',vibrate:[200,100,200],renotify:true});
+    return self.registration.showNotification(title,{body,tag,icon:'icon-192.png',badge:'icon-192.png',vibrate:[200,100,200],renotify:true,silent:d.silent===true});
   }));
 });
 self.addEventListener('notificationclick',e=>{
